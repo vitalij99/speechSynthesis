@@ -65,6 +65,12 @@ export function moveToNextPage({
 
   pressArrowRight();
 
+  if (window.location.href !== initialURL) {
+    console.log("Navigated to next page via keyboard event.");
+    resetReaderOnNextPage();
+    return;
+  }
+
   console.log(
     "Dispatched right arrow key events to navigate to the next page.",
   );
@@ -93,7 +99,7 @@ export function moveToNextPage({
 
       // location.reload();
     }
-  }, 2000);
+  }, 500);
 }
 function pressArrowRight() {
   const baseParams = {
