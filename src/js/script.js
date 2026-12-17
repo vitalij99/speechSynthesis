@@ -411,7 +411,7 @@ function setActiveParagraph(i) {
   if (activeIndex === i) return;
 
   // if text was translated or changed, reset the reader to reprocess the text
-  const isChanged = checkIsChangedTextInChunk(i + 1);
+  const isChanged = checkIsChangedTextInChunk(i);
   if (isChanged) {
     resetReader();
   }
@@ -492,6 +492,10 @@ function checkIsChangedTextInChunk(idx) {
   if (!chunk) return false;
   const charparIsChanged =
     chunk.charCount !== textContainer.children[idx].textContent.length;
+
+  console.log(
+    `Paragraph ${idx} has changed: ${charparIsChanged}. Previous char count: ${chunk.charCount}, Current char count: ${textContainer.children[idx].textContent.length}`,
+  );
 
   return charparIsChanged;
 }
