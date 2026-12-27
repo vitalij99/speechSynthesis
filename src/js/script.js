@@ -493,10 +493,6 @@ function checkIsChangedTextInChunk(idx) {
   const charparIsChanged =
     chunk.charCount !== textContainer.children[idx].textContent.length;
 
-  console.log(
-    `Paragraph ${idx} has changed: ${charparIsChanged}. Previous char count: ${chunk.charCount}, Current char count: ${textContainer.children[idx].textContent.length}`,
-  );
-
   return charparIsChanged;
 }
 
